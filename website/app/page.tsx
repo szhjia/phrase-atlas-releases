@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { DownloadCenter } from './interactive';
+import { DesktopDownload } from './desktop-download';
 import { PracticeFlow } from './practice-flow';
 import { releases, discovery, questions } from './site-data';
 
@@ -30,14 +30,17 @@ export default function Home() {
           <Image className="hero-icon" src="/phrase-atlas-releases/icon.png" width={68} height={68} alt="" />
           <h1 id="hero-title">听懂一句，再说一句<span>。</span></h1>
           <p className="lead"><strong>词间 Phrase Atlas</strong> 是一款桌面英语听力与逐句跟读应用。</p>
-          <DownloadCenter part="hero" options={releases} />
+          <div className="hero-actions"><a className="button primary" href="#download">下载词间</a></div>
+          <p className="hero-note">macOS 通用版 · Windows x64</p>
         </div>
       </section>
       <PracticeFlow />
       <section className="download-section" id="download" aria-labelledby="download-title">
-        <div className="section-intro"><h2 id="download-title">下载词间</h2></div>
-        <DownloadCenter part="cards" options={releases} />
-        <Link href="/privacy/">隐私政策</Link>
+        <div className="desktop-download">
+          <h2 id="download-title">下载桌面版</h2>
+          <DesktopDownload releases={releases} />
+          <Link className="desktop-download-privacy" href="/privacy/">隐私政策</Link>
+        </div>
       </section>
       <section className="faq" id="faq" aria-labelledby="faq-title">
         <div><h2 id="faq-title">常见问题</h2></div>
