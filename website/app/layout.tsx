@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { discovery } from './site-data';
+import { WebsiteAnalytics } from './website-analytics';
 import './globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL(discovery.origin),
@@ -13,4 +14,4 @@ export const metadata: Metadata = {
     ...(discovery.indexable?{url:discovery.origin}:{})},
   twitter:{card:'summary_large_image',title:discovery.title,description:discovery.description,images:[new URL('neighborhood.webp', discovery.origin).href]},
 };
-export default function Layout({children}:{children:React.ReactNode}){return <html lang="zh-CN"><body>{children}</body></html>;}
+export default function Layout({children}:{children:React.ReactNode}){return <html lang="zh-CN"><body>{children}<WebsiteAnalytics /></body></html>;}
